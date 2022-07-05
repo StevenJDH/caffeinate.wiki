@@ -48,3 +48,10 @@ kill <PID>
 ```
 
 </details>
+
+#### Why is the unpacked library not automatically cleaned up?
+<details>
+<summary><b>Answer</b></summary>
+
+This is a known issue that affects Windows, for example, [kwhat/jnativehook#268](https://github.com/kwhat/jnativehook/issues/268), but it could be affecting other operating systems. There is code in place to clean up the library if exited properly using the hotkeys, but if the file is still in use by the JVM, then it won't be deleted. In either case, it is fine to leave the file if you plan on running the application again.
+</details>
