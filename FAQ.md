@@ -11,3 +11,40 @@ Caffeinate is a simple tool that prevents a computer from entering lock mode whi
 
 The library was built using Java 11x on Temurin OpenJDK (was AdoptOpenJDK) in Netbeans 13x using Maven 3.8.4.
 </details>
+
+#### How to fix common errors in Linux?
+<details>
+<summary><b>Answer</b></summary>
+
+**Error:** `Exception in thread "main" java.lang.UnsatisfiedLinkError: Can't load library: /usr/lib/jvm/java-11-openjdk-amd64/lib/libawt_xawt.so`
+
+Fix:
+
+```bash
+sudo apt install openjdk-11-jdk -y
+```
+
+Test:
+
+```bash
+ldd /usr/lib/jvm/java-11-openjdk-amd64/lib/libawt_xawt.so
+```
+
+**Error:** `Exception in thread "main" java.lang.UnsatisfiedLinkError: /mnt/c/test/libJNativeHook.x86_64.so: libxkbcommon-x11.so.0: cannot open shared object file: No such file or directory`
+
+Fix:
+
+```bash
+sudo apt-get install libxkbcommon-x11-0 -y
+```
+
+**Error:** `SEVERE: load_input_helper [1827]: XkbGetKeyboard failed to locate a valid keyboard!`
+
+Workaround for when you are ready to exit (WSL):
+
+```bash
+ps -aux
+kill <PID>
+```
+
+</details>
